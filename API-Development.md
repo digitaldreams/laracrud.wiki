@@ -1,0 +1,60 @@
+We are going to use [Dingo API](https://github.com/dingo/api). 
+
+### Quick Installation of Dingo API
+If you already install dingo then ignore this section.
+
+First of all add this line to your composer.json
+
+```javascript
+   "require": {
+       "dingo/api": "2.0.*@alpha1"
+   }
+```
+Then for authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.5/passport)
+
+After [install JWT-Auth](https://github.com/tymondesigns/jwt-auth/wiki/Installation)
+Please add the following lines of code into your **App\Providers\AuthServiceProvider::boot**  method if you want to use Jwt-Auth.
+
+```php
+   app('Dingo\Api\Auth\Auth')->extend('jwt', function ($app) {
+        return new \Dingo\Api\Auth\Provider\JWT($app['Tymon\JWTAuth\JWTAuth']);
+    });
+```
+**N.B: Remove closure routes if you have. Dingo does not able to parse route if you have any closure based route.**
+
+Congratulation you are ready to use Dingo API now. 
+### Create Request Class
+
+```php
+      php artisan laracrud:request posts --resource=all --api
+```
+This will create Request classes into app/Http/Requests/Api/Posts folder for your resourceful controller. You can configure Request root namespace from config/laracrud.php
+
+### Create Controller
+If you have not create your models then you must create by laracrud:model command .
+```php
+      php artisan laracrud:controller Post --api
+```
+This command will create PostController into app/Http/Controllers/Api folder. You can able to define root api controller's namespace from config/laracrud.php.
+
+### Define Routes
+We can able to manage api versions in dingo api easily. 
+So create a version1.php file into your routes folder. Then change the api route file path from your config/laracrud.php
+Now run
+```php
+      php artisan api:cache
+```
+This command will register your routes and cache it. Dingo routes resolve from cache. So each time you make a change to your routes you have to run the following command.
+
+### API Documentation
+Documentation are vital part of a API . Its the guideline to others developer who will consume your API. LaraCrud generate basic crud method's documentation for you. For more info you can have a look to [Dingo Documentation](https://github.com/dingo/api/wiki/API-Blueprint-Documentation)
+Now run 
+```php
+      php artisan api:docs --output-file=apidocs.md
+```
+This will create apidocs.md file into your base directory. 
+ 
+
+
+ 
+
