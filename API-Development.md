@@ -39,7 +39,14 @@ This command will create PostController into app/Http/Controllers/Api folder. Yo
 
 ### Define Routes
 We can able to manage api versions in dingo api easily. 
-So create a version1.php file into your routes folder. Then change the api route file path from your config/laracrud.php
+Create a version1.php file into your routes folder. Then change the api route file path from your config/laracrud.php
+your routes/api.php file will looks like below
+```php
+$router = app('Dingo\Api\Routing\Router');
+$router->version('v1', ['namespace' => 'App\Http\Controllers\Api'], function ($api) {
+    require __DIR__ . '/version1.php';
+});
+```
 Now run
 ```php
       php artisan api:cache
