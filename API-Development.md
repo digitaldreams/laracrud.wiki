@@ -10,7 +10,17 @@ First of all add this line to your composer.json
        "dingo/api": "2.0.*@alpha1"
    }
 ```
-Then for authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.5/passport)
+Then add this dingo configuration into your .env file
+```php
+API_STANDARDS_TREE=x
+API_NAME="Laravel 55 API"
+API_SUBTYPE=laravel55
+API_PREFIX=api
+API_VERSION=v1
+API_STRICT=false
+API_DEBUG=false
+```
+For authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.5/passport)
 
 After [install JWT-Auth](https://github.com/tymondesigns/jwt-auth/wiki/Installation)
 Please add the following lines of code into your **App\Providers\AuthServiceProvider::boot**  method if you want to use Jwt-Auth.
