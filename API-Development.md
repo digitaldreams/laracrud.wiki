@@ -77,6 +77,13 @@ Congratulation you are ready to use Dingo API now.
 ```
 This will create Request classes into app/Http/Requests/Api/Posts folder for your resourceful controller. You can configure Request root namespace from config/laracrud.php
 
+### Create Transformer Class
+
+```php
+      php artisan laracrud:transformer Post
+```
+Transformer are special class that will control how much data you like to expose from your model to outside world
+
 ### Create Controller
 If you have not create your models then you must create by laracrud:model command .
 ```php
@@ -86,13 +93,18 @@ This command will create PostController into app/Http/Controllers/Api folder. Yo
 
 ### Define Routes
 We can able to manage api versions in dingo api easily. 
-Create a version1.php file into your routes folder. Then change the api route file path from your config/laracrud.php
-your routes/api.php file will looks like below
+Create a version1.php file into your routes folder. Then change the api route file path from your config/laracrud.php.
+
+Your routes/api.php file will looks like below
 ```php
 $router = app('Dingo\Api\Routing\Router');
 $router->version('v1', ['namespace' => 'App\Http\Controllers\Api'], function ($api) {
     require __DIR__ . '/version1.php';
 });
+```
+This command will generate routes for your api
+```php
+   php artisan laracrud:route PostController --api
 ```
 Now run
 ```php
