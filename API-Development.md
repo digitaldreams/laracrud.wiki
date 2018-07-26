@@ -67,6 +67,41 @@ class User extends Authenticatable implements JWTSubject
             'provider' => 'users',
         ],
 ```
+**Step Seven:** Generate and Use Token
+```php
+namespace App\Http\Controllers\Api\Auth;
+
+use JWTAuth;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use Illuminate\Http\Request;
+
+class TokenController extends ApiController
+{
+
+    public function authenticate(Request $request)
+    {
+        $credentials = $request->only('email', 'password');
+
+        try {
+            if (!$token = JWTAuth::attempt($credentials)) {
+                return response()->json(['error' => 'Email or Password does not match'], 401);
+            }
+        } catch (JWTException $e) {
+            return $this->response->errorInternal('Could not create token');
+        }
+
+        return $this->response->array([
+            'token' => $token,
+            'expire_in' => \Carbon\Carbon::now()->addMinutes(config('jwt.ttl'))->format('Y-m-d H:i:s')
+        ]);
+
+    }
+}
+```
+This method will generate token and you have to use it using header like below
+```php
+header("Authorization: Bearer YOUR_TOKEN");
+```
 Congratulation you are ready to use Dingo API now. 
 
 ### Create Request Class
