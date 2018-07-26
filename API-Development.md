@@ -7,7 +7,8 @@ First of all add this line to your composer.json
 
 ```javascript
    "require": {
-       "dingo/api": "^2.0"
+       "dingo/api": "^2.0",
+       "tymon/jwt-auth": "1.0.*"
    }
 ```
 Then add this dingo configuration into your .env file
@@ -20,7 +21,7 @@ API_VERSION=v1
 API_STRICT=false
 API_DEBUG=false
 ```
-For authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.5/passport)
+For authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.6/passport)
 
 After [install JWT-Auth](https://github.com/tymondesigns/jwt-auth/wiki/Installation)
 Please add the following lines of code into your **App\Providers\AuthServiceProvider::boot**  method if you want to use Jwt-Auth.
@@ -29,6 +30,10 @@ Please add the following lines of code into your **App\Providers\AuthServiceProv
    app('Dingo\Api\Auth\Auth')->extend('jwt', function ($app) {
         return new \Dingo\Api\Auth\Provider\JWT($app['Tymon\JWTAuth\JWTAuth']);
     });
+```
+Then run following command 
+```php
+   php artisan jwt:secret
 ```
 **N.B: Remove closure routes if you have. Dingo does not able to parse route if you have any closure based route.**
 
