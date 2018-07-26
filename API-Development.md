@@ -7,7 +7,7 @@ First of all add this line to your composer.json
 
 ```javascript
    "require": {
-       "dingo/api": "2.0.*@alpha1"
+       "dingo/api": "^2.0"
    }
 ```
 Then add this dingo configuration into your .env file
