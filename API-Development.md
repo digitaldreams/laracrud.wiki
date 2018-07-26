@@ -14,8 +14,8 @@ If you already install dingo then ignore this section.
 **Step Two:** add this dingo configuration into your .env file
 ```php
 API_STANDARDS_TREE=x
-API_NAME="Laravel 55 API"
-API_SUBTYPE=laravel55
+API_NAME="Laracrud API"
+API_SUBTYPE=laracrud
 API_PREFIX=api
 API_VERSION=v1
 API_STRICT=false
