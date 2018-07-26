@@ -67,9 +67,8 @@ class User extends Authenticatable implements JWTSubject
             'provider' => 'users',
         ],
 ```
-**N.B: Remove closure routes if you have. Dingo does not able to parse route if you have any closure based route.**
-
 Congratulation you are ready to use Dingo API now. 
+
 ### Create Request Class
 
 ```php
@@ -85,6 +84,7 @@ This will create Request classes into app/Http/Requests/Api/Posts folder for you
 Transformer are special class that will control how much data you like to expose from your model to outside world
 
 ### Create Controller
+
 If you have not create your models then you must create by laracrud:model command .
 ```php
       php artisan laracrud:controller Post --api
@@ -106,11 +106,14 @@ This command will generate routes for your api
 ```php
    php artisan laracrud:route PostController --api
 ```
+
+**N.B: Remove closure routes if you have. Dingo does not able to parse route if you have any closure based route.**
+
 Now run
 ```php
       php artisan api:cache
 ```
-This command will register your routes and cache it. Dingo routes resolve from cache. So each time you make a change to your routes you have to run the following command.
+This command will register your routes and cache it. Dingo routes resolve from cache. So each time you make a change to your routes you have to run the above command.
 
 ### API Documentation
 Documentation are vital part of a API . Its the guideline to others developer who will consume your API. LaraCrud generate basic crud method's documentation for you. For more info you can have a look to [Dingo Documentation](https://github.com/dingo/api/wiki/API-Blueprint-Documentation)
