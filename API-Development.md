@@ -3,7 +3,7 @@ We are going to use [Dingo API](https://github.com/dingo/api).
 ### Quick Installation of Dingo API
 If you already install dingo then ignore this section.
 
-First of all add this line to your composer.json
+**Step One:** add this line to your composer.json
 
 ```javascript
    "require": {
@@ -11,7 +11,7 @@ First of all add this line to your composer.json
        "tymon/jwt-auth": "1.0.*"
    }
 ```
-Then add this dingo configuration into your .env file
+**Step Two:** add this dingo configuration into your .env file
 ```php
 API_STANDARDS_TREE=x
 API_NAME="Laravel 55 API"
@@ -24,16 +24,48 @@ API_DEBUG=false
 For authentication you can use either [jwt-auth](https://github.com/tymondesigns/jwt-auth/wiki) or [laravel passport](https://laravel.com/docs/5.6/passport)
 
 After [install JWT-Auth](https://github.com/tymondesigns/jwt-auth/wiki/Installation)
-Please add the following lines of code into your **App\Providers\AuthServiceProvider::boot**  method if you want to use Jwt-Auth.
+
+**Step Three:** Please add the following lines of code into your **App\Providers\AuthServiceProvider::boot**  method if you want to use Jwt-Auth.
 
 ```php
    app('Dingo\Api\Auth\Auth')->extend('jwt', function ($app) {
         return new \Dingo\Api\Auth\Provider\JWT($app['Tymon\JWTAuth\JWTAuth']);
     });
 ```
-Then run following command 
+**Step Four:** run following command 
 ```php
    php artisan jwt:secret
+```
+
+**Step Five:** Implement JWTSubject into your User Model
+
+```php
+
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
+class User extends Authenticatable implements JWTSubject
+{
+   
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+ 
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+}
+```
+
+**Step Six:** Change api driver to jwt from config/auth
+```php
+    'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
 ```
 **N.B: Remove closure routes if you have. Dingo does not able to parse route if you have any closure based route.**
 
