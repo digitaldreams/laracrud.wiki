@@ -157,6 +157,9 @@ Now run
       php artisan api:docs --output-file=apidocs.md
 ```
 This will create apidocs.md file into your base directory. 
+### Video Tutorial ###
+
+[watch video tutorial](https://www.youtube.com/watch?v=KM8DlbZwiSo)
  
 
 
