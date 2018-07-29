@@ -33,3 +33,5 @@ It will generate a folder inside packages folder. However you can set your custo
 ```
 Congrats everything is setup successfully. Anything you create it will be saved on your package folder.
 
+### Video Tutorial ###
+Are you a visual learner then [watch video tutorial](https://www.youtube.com/watch?v=7-mhRjKQPuY)
