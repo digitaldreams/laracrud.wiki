@@ -23,7 +23,7 @@ It will generate a folder inside packages folder. However you can set your custo
     'route' => [
         'web' => 'packages/blog/routes/web.php',
         'api' => 'packages/blog/routes/version1.php',
-        'prefix' => 'blog'
+        'prefix' => 'blog::'
      ],
      'view' => [
           'path' => base_path('packages/blog/resources/views'),
